@@ -49,6 +49,7 @@ dependencies:
   archive: ^4.7.1
   package_info_plus: ^10.2.2
   timezone: ^0.11.2
+  cryptography: ^2.9.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,6 +1,6 @@
 # Sürüm çıkarma ve otomatik güncelleme
 
-App Signal güncellemeleri Sparkle (macOS) ve WinSparkle (Windows) ile kendisi kurar.
+App Signal güncellemeleri kendisi kurar: macOS'ta Sparkle, Windows'ta `lib/data/windows_updater.dart` (pencere göstermeden; appcast ve EdDSA imzası WinSparkle biçiminde). Mac'te sessiz güncelleme yapılacak: `docs/mac-yapilacaklar.md`.
 Uygulama günde bir kez şu adrese bakar:
 
 - macOS: `https://github.com/ilkayderici/app-signal/releases/latest/download/appcast.xml`
@@ -28,7 +28,7 @@ Ayarlar'daki "Güncellemeleri denetle" aynı denetimi elle yapar; sürüm numara
    4. `windows/installer/appcast-windows.template.xml`'i `dist/appcast-windows.xml` olarak kopyala; sürüm, tam sürüm (`1.0.1+2`; build numarası tek başına değil), tarih, imza ve boyutu doldur.
    5. Aynı sürüme ekle: `gh release upload v1.0.1 dist/AppSignal-1.0.1-setup.exe dist/appcast-windows.xml`.
 
-   WinSparkle kurulumu `/VERYSILENT` ile pencere göstermeden çalıştırır; kurulum açık uygulamayı kapatır, bitince yeniden açar. `.exe` Authenticode ile imzalı değil; SmartScreen ilk kurulumda uyarır.
+   Güncelleyici kurulumu `/VERYSILENT` ile pencere göstermeden çalıştırır; kurulum açık uygulamayı kapatır, bitince yeniden açar. `.exe` Authenticode ile imzalı değil; SmartScreen ilk kurulumda uyarır.
 
 ## İmza (Apple)
 

@@ -1,13 +1,19 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_updater/auto_updater.dart';
 import 'package:flutter/foundation.dart';
 
-/// Tam otomatik güncelleme: macOS'ta Sparkle, Windows'ta WinSparkle.
+import 'windows_updater.dart';
+
+export 'windows_updater.dart' show UpdateResult;
+
+/// Tam otomatik güncelleme: macOS'ta Sparkle, Windows'ta WindowsUpdater.
 ///
 /// Uygulama günde bir kez GitHub'daki son sürümün appcast dosyasına bakar.
-/// Yeni sürüm varsa Sparkle kendi penceresini açar, indirir, imzayı (EdDSA)
-/// doğrular, kurar ve yeniden başlatır.
+/// macOS'ta Sparkle kendi penceresini açar, indirir, imzayı (EdDSA)
+/// doğrular, kurar ve yeniden başlatır. Windows'ta aynı işi pencere
+/// göstermeden WindowsUpdater yapar.
 class Updater {
   Updater._();
 
@@ -20,6 +26,17 @@ class Updater {
   /// Hata ayıklama derlemesinde çalışmaz; yerel derleme güncellenmesin.
   static Future<void> start() async {
     if (kDebugMode) return;
+    if (Platform.isWindows) {
+      // Açılışı yavaşlatmasın; biraz sonra, sonra günde bir.
+      Timer(const Duration(seconds: 30), () {
+        WindowsUpdater.check(feedUrl);
+        Timer.periodic(
+          const Duration(hours: 24),
+          (_) => WindowsUpdater.check(feedUrl),
+        );
+      });
+      return;
+    }
     try {
       await autoUpdater.setFeedURL(feedUrl);
       await autoUpdater.setScheduledCheckInterval(86400);
@@ -29,13 +46,16 @@ class Updater {
     }
   }
 
-  /// Menüden elle denetim. Sparkle sonucu kendi penceresinde gösterir.
-  static Future<void> checkNow() async {
+  /// Menüden elle denetim. macOS'ta Sparkle sonucu kendi penceresinde
+  /// gösterir (null döner); Windows'ta sonucu çağıran gösterir.
+  static Future<UpdateResult?> checkNow() async {
+    if (Platform.isWindows) return WindowsUpdater.check(feedUrl);
     try {
       await autoUpdater.setFeedURL(feedUrl);
       await autoUpdater.checkForUpdates();
     } catch (e) {
       debugPrint('Güncelleme denetimi başarısız: $e');
     }
+    return null;
   }
 }

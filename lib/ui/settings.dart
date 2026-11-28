@@ -113,16 +113,26 @@ class _VersionRow extends StatelessWidget {
         ),
         const Spacer(),
         TextButton.icon(
-          onPressed: () {
+          onPressed: () async {
+            final messenger = ScaffoldMessenger.maybeOf(context);
             if (kDebugMode) {
-              ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+              messenger?.showSnackBar(
                 const SnackBar(
                   content: Text('Debug derlemede güncelleme denetimi kapalı.'),
                 ),
               );
               return;
             }
-            Updater.checkNow();
+            final result = await Updater.checkNow();
+            final text = switch (result) {
+              UpdateResult.upToDate => 'App Signal güncel.',
+              UpdateResult.installing => 'Güncelleme kuruluyor…',
+              UpdateResult.failed => 'Güncelleme denetlenemedi.',
+              null => null,
+            };
+            if (text != null) {
+              messenger?.showSnackBar(SnackBar(content: Text(text)));
+            }
           },
           icon: const Icon(Icons.system_update_alt, size: 16),
           label: const Text('Güncellemeleri denetle'),
