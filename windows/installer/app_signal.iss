@@ -38,7 +38,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Kullanıcı başına kurulum (%LOCALAPPDATA%\Programs): UAC sormaz, HKCU
 ; otomatik başlatma doğru kullanıcıya yazılır, sessiz güncelleme takılmaz.
 PrivilegesRequired=lowest
-; WinSparkle güncellemesi kurulumu sessiz çalıştırır; açık uygulamayı kapat.
+; WinSparkle güncellemesi kurulumu /VERYSILENT ile (pencere göstermeden)
+; çalıştırır; açık uygulamayı kapat.
 CloseApplications=force
 RestartApplications=no
 

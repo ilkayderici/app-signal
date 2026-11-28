@@ -28,7 +28,7 @@ Ayarlar'daki "Güncellemeleri denetle" aynı denetimi elle yapar; sürüm numara
    4. `windows/installer/appcast-windows.template.xml`'i `dist/appcast-windows.xml` olarak kopyala; sürüm, tam sürüm (`1.0.1+2`; build numarası tek başına değil), tarih, imza ve boyutu doldur.
    5. Aynı sürüme ekle: `gh release upload v1.0.1 dist/AppSignal-1.0.1-setup.exe dist/appcast-windows.xml`.
 
-   WinSparkle kurulumu `/SILENT` ile çalıştırır; kurulum açık uygulamayı kapatır, bitince yeniden açar. `.exe` Authenticode ile imzalı değil; SmartScreen ilk kurulumda uyarır.
+   WinSparkle kurulumu `/VERYSILENT` ile pencere göstermeden çalıştırır; kurulum açık uygulamayı kapatır, bitince yeniden açar. `.exe` Authenticode ile imzalı değil; SmartScreen ilk kurulumda uyarır.
 
 ## İmza (Apple)
 
