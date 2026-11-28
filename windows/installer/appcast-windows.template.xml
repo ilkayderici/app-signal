@@ -4,7 +4,9 @@
   olarak doldur (adımlar: docs/surum-cikarma.md, 6. adım).
 
   SURUM       ör. 1.0.5
-  BUILD       pubspec.yaml'daki + sonrası, ör. 6 (karşılaştırma bununla)
+  TAM_SURUM   pubspec.yaml'daki version'ın tamamı, ör. 1.0.5+6. WinSparkle bunu
+              exe'nin FileVersion dizesiyle (1.0.5+6) karşılaştırır; yalnız build
+              numarası (6) yazılırsa güncelleme her açılışta yeniden sorulur.
   IMZA, BOYUT Mac'te: macos/Pods/Sparkle/bin/sign_update dist/AppSignal-SURUM-setup.exe
               çıktısındaki sparkle:edSignature ve length değerleri
 -->
@@ -14,7 +16,7 @@
     <item>
       <title>SURUM</title>
       <pubDate>TARIH (RFC 822, ör. Sat, 28 Nov 2026 12:00:00 +0300)</pubDate>
-      <sparkle:version>BUILD</sparkle:version>
+      <sparkle:version>TAM_SURUM</sparkle:version>
       <sparkle:shortVersionString>SURUM</sparkle:shortVersionString>
       <enclosure
         url="https://github.com/ilkayderici/app-signal/releases/download/vSURUM/AppSignal-SURUM-setup.exe"

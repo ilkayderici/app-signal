@@ -25,7 +25,7 @@ Ayarlar'daki "Güncellemeleri denetle" aynı denetimi elle yapar; sürüm numara
    1. `flutter build windows --release`
    2. `& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=1.0.1 windows\installer\app_signal.iss`. Çıktı: `dist\AppSignal-1.0.1-setup.exe`.
    3. `.exe`'yi Mac'e al ve imzala: `macos/Pods/Sparkle/bin/sign_update dist/AppSignal-1.0.1-setup.exe`. Çıktıdaki `sparkle:edSignature` ve `length` değerlerini not et.
-   4. `windows/installer/appcast-windows.template.xml`'i `dist/appcast-windows.xml` olarak kopyala; sürüm, build numarası, tarih, imza ve boyutu doldur.
+   4. `windows/installer/appcast-windows.template.xml`'i `dist/appcast-windows.xml` olarak kopyala; sürüm, tam sürüm (`1.0.1+2`; build numarası tek başına değil), tarih, imza ve boyutu doldur.
    5. Aynı sürüme ekle: `gh release upload v1.0.1 dist/AppSignal-1.0.1-setup.exe dist/appcast-windows.xml`.
 
    WinSparkle kurulumu `/SILENT` ile çalıştırır; kurulum açık uygulamayı kapatır, bitince yeniden açar. `.exe` Authenticode ile imzalı değil; SmartScreen ilk kurulumda uyarır.

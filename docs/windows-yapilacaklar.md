@@ -24,7 +24,7 @@ Windows kodu yazıldı ama henüz derlenip denenmedi. Bu makinedeki Visual Studi
 
 1. İndir: `gh release download v1.0.6 -p "AppSignal-1.0.6-setup.exe" -D dist/v1.0.6`.
 2. İmzala: `macos/Pods/Sparkle/bin/sign_update dist/v1.0.6/AppSignal-1.0.6-setup.exe`. `sparkle:edSignature` ve `length` değerlerini al.
-3. `windows/installer/appcast-windows.template.xml`'i `dist/v1.0.6/appcast-windows.xml` olarak doldur: SURUM `1.0.6`, BUILD `7`, tarih, imza, boyut.
+3. `windows/installer/appcast-windows.template.xml`'i `dist/v1.0.6/appcast-windows.xml` olarak doldur: SURUM `1.0.6`, TAM_SURUM `1.0.6+7`, tarih, imza, boyut.
 4. Yükle: `gh release upload v1.0.6 dist/v1.0.6/appcast-windows.xml --clobber`.
 5. Denetle: `https://github.com/ilkayderici/app-signal/releases/latest/download/appcast-windows.xml` 1.0.6'yı göstermeli.
 
